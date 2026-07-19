@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+.env
+.env.local
+*.db
+*.sqlite
+*.db-shm
+*.db-wal
+*.tsbuildinfo
+.DS_Store
+*.log
+
+# Local editor/tooling config unrelated to the project - not for the public repo.
+.mcp.json
+.vscode/mcp.json

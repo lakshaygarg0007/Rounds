@@ -1,0 +1,79 @@
+{
+  "id": "case-003-dyspnea",
+  "title": "Worsening Shortness of Breath in an Older Man",
+  "specialty": "Internal Medicine",
+  "difficulty": "core",
+  "chiefComplaint": "Progressive shortness of breath and leg swelling over one week",
+  "patient": { "name": "Robert Chen", "age": 68, "sex": "male" },
+  "setting": "Emergency Department",
+  "vitals": [
+    { "label": "Heart Rate", "value": "96 bpm", "abnormal": true },
+    { "label": "Blood Pressure", "value": "148/88 mmHg", "abnormal": true },
+    { "label": "Respiratory Rate", "value": "26/min", "abnormal": true },
+    { "label": "Temperature", "value": "36.9°C", "abnormal": false },
+    { "label": "SpO2", "value": "89% on room air", "abnormal": true }
+  ],
+  "historyFacts": [
+    { "topic": "onset", "detail": "Shortness of breath has worsened over about a week, now present even at rest" },
+    { "topic": "orthopnea", "detail": "Now sleeping propped up on three pillows, used to lie flat fine" },
+    { "topic": "swelling", "detail": "Both legs have become progressively more swollen over the same week" },
+    { "topic": "weight", "detail": "Thinks he has gained a few kilograms of weight recently" },
+    { "topic": "cardiac history", "detail": "Known history of heart failure with reduced ejection fraction, diagnosed 3 years ago" },
+    { "topic": "medication adherence", "detail": "Ran out of his 'water pill' (furosemide) about two weeks ago and hasn't refilled it" },
+    { "topic": "diet", "detail": "Went to a family gathering last weekend with salty food" },
+    { "topic": "smoking history", "detail": "Former smoker, quit 10 years ago, 30 pack-year history" },
+    { "topic": "fever/cough", "detail": "No fever, no productive cough, no sick contacts" }
+  ],
+  "physicalExam": [
+    { "finding": "Lungs", "detail": "Bilateral crackles at both lung bases" },
+    { "finding": "Heart", "detail": "Elevated jugular venous pressure, S3 gallop present" },
+    { "finding": "Legs", "detail": "Bilateral pitting edema to the knees" },
+    { "finding": "General", "detail": "Mild respiratory distress, speaking in full sentences" }
+  ],
+  "labs": [
+    { "id": "bnp", "name": "BNP", "value": "1,450 pg/mL (markedly elevated)", "normalRange": "<100 pg/mL", "abnormal": true },
+    { "id": "troponin", "name": "Troponin", "value": "0.03 ng/mL", "normalRange": "<0.04 ng/mL", "abnormal": false },
+    { "id": "bmp", "name": "Basic Metabolic Panel", "value": "Creatinine 1.3 mg/dL, otherwise unremarkable", "normalRange": "Creatinine 0.7-1.2 mg/dL", "abnormal": true },
+    { "id": "abg", "name": "Arterial Blood Gas", "value": "Mild hypoxemia, no significant CO2 retention", "normalRange": "Normal", "abnormal": true }
+  ],
+  "imaging": [
+    { "id": "cxr", "name": "Chest X-ray", "findingSummary": "Bilateral pulmonary vascular congestion, small bilateral pleural effusions, cardiomegaly" },
+    { "id": "echo", "name": "Echocardiogram", "findingSummary": "Ejection fraction 25%, similar to prior, no new wall motion abnormality" }
+  ],
+  "differential": [
+    { "diagnosis": "Acute Decompensated Heart Failure", "likelihood": "high", "mustNotMiss": true },
+    { "diagnosis": "COPD Exacerbation", "likelihood": "low" },
+    { "diagnosis": "Acute Coronary Syndrome", "likelihood": "low", "mustNotMiss": true },
+    { "diagnosis": "Pneumonia", "likelihood": "low", "mustNotMiss": true },
+    { "diagnosis": "Pulmonary Embolism", "likelihood": "low", "mustNotMiss": true }
+  ],
+  "groundTruthDiagnosis": "Acute Decompensated Heart Failure",
+  "mustNotMiss": ["Acute Coronary Syndrome", "Pneumonia", "Pulmonary Embolism"],
+  "teachingPoints": [
+    "Medication non-adherence (stopping a diuretic) plus a high-salt meal is a classic precipitant of acute decompensated heart failure.",
+    "BNP is most useful to distinguish cardiac vs. pulmonary causes of dyspnea, though it can be elevated in renal impairment too.",
+    "An S3 gallop and elevated JVP are strong bedside signs of volume overload.",
+    "Even with a clear HF picture, still screen for precipitants: ACS, arrhythmia, infection, PE, dietary/medication non-adherence.",
+    "Management centers on decongestion (IV diuretics), while ruling out an ACS trigger."
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "triggerHint": "After history and exam, before labs/imaging",
+      "prompt": "What's your leading diagnosis, and what precipitant are you suspecting?",
+      "idealReasoning": "Should recognize decompensated heart failure from orthopnea, edema, known HFrEF history, and identify diuretic non-adherence plus dietary indiscretion as likely precipitants."
+    },
+    {
+      "id": "cp2",
+      "triggerHint": "After BNP, troponin, and CXR are back",
+      "prompt": "How do these results change your management plan?",
+      "idealReasoning": "Should confirm the HF diagnosis with elevated BNP/CXR findings, reassure that troponin is not suggestive of acute MI, and move toward IV diuresis while still watching for other precipitants."
+    }
+  ],
+  "twist": {
+    "triggerAfterCheckpointId": "cp2",
+    "newFinding": "After the first dose of IV furosemide, the patient develops new chest pressure and the monitor shows a brief run of atrial fibrillation with rapid ventricular response.",
+    "effectOnReasoning": "Should recognize new-onset atrial fibrillation as both a possible precipitant and a consequence of HF decompensation, consider rate control, reassess for ischemia, and adjust the plan rather than continuing as if nothing changed."
+  },
+  "reference": "Educational simulation informed by general internal medicine teaching on acute decompensated heart failure evaluation. Not a substitute for clinical guidelines."
+}

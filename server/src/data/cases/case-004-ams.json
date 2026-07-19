@@ -1,0 +1,75 @@
+{
+  "id": "case-004-ams",
+  "title": "Found Confused at Home",
+  "specialty": "Internal Medicine / Emergency Medicine",
+  "difficulty": "core",
+  "chiefComplaint": "Acute confusion, found disoriented by a family member",
+  "patient": { "name": "Alan Whitfield", "age": 74, "sex": "male" },
+  "setting": "Emergency Department",
+  "vitals": [
+    { "label": "Heart Rate", "value": "102 bpm", "abnormal": true },
+    { "label": "Blood Pressure", "value": "128/80 mmHg", "abnormal": false },
+    { "label": "Respiratory Rate", "value": "18/min", "abnormal": false },
+    { "label": "Temperature", "value": "36.6°C", "abnormal": false },
+    { "label": "SpO2", "value": "97% on room air", "abnormal": false }
+  ],
+  "historyFacts": [
+    { "topic": "onset", "detail": "Found by his daughter about 30 minutes ago, confused and sweaty, unable to say what day it is" },
+    { "topic": "diabetes history", "detail": "Has type 2 diabetes, takes long-acting insulin and a sulfonylurea" },
+    { "topic": "recent meals", "detail": "Daughter says he skipped lunch today because he wasn't feeling hungry" },
+    { "topic": "medication changes", "detail": "His insulin dose was increased by his doctor last week" },
+    { "topic": "alcohol", "detail": "No alcohol use" },
+    { "topic": "trauma", "detail": "No signs of a fall or head injury reported" },
+    { "topic": "focal weakness", "detail": "Daughter did not notice any facial droop or arm weakness before he became confused" },
+    { "topic": "prior episodes", "detail": "Has had one similar episode a few months ago that resolved after eating" }
+  ],
+  "physicalExam": [
+    { "finding": "Neuro", "detail": "Disoriented to time, oriented to person and place, no focal motor deficits, pupils equal and reactive" },
+    { "finding": "General", "detail": "Diaphoretic, tremulous" },
+    { "finding": "Skin", "detail": "Cool and clammy" }
+  ],
+  "labs": [
+    { "id": "fingerstick", "name": "Fingerstick Glucose", "value": "38 mg/dL (critically low)", "normalRange": "70-100 mg/dL", "abnormal": true },
+    { "id": "bmp", "name": "Basic Metabolic Panel", "value": "Unremarkable aside from glucose", "normalRange": "Normal", "abnormal": false },
+    { "id": "cbc", "name": "CBC", "value": "Unremarkable", "normalRange": "Normal", "abnormal": false }
+  ],
+  "imaging": [
+    { "id": "ct-head", "name": "CT Head (non-contrast)", "findingSummary": "No acute intracranial abnormality; obtained given initial concern for stroke, now reassuring" }
+  ],
+  "differential": [
+    { "diagnosis": "Hypoglycemia (sulfonylurea/insulin-induced)", "likelihood": "high", "mustNotMiss": true },
+    { "diagnosis": "Acute Ischemic Stroke", "likelihood": "low", "mustNotMiss": true },
+    { "diagnosis": "Sepsis / Infection", "likelihood": "low", "mustNotMiss": true },
+    { "diagnosis": "Opioid Overdose", "likelihood": "low", "mustNotMiss": true },
+    { "diagnosis": "Postictal State", "likelihood": "low" }
+  ],
+  "groundTruthDiagnosis": "Hypoglycemia (sulfonylurea/insulin-induced)",
+  "mustNotMiss": ["Acute Ischemic Stroke", "Sepsis / Infection", "Opioid Overdose"],
+  "teachingPoints": [
+    "'Check a fingerstick glucose' should happen immediately for any patient with altered mental status - it's fast, cheap, and treatable.",
+    "Sulfonylureas cause prolonged hypoglycemia (unlike insulin alone) and often need extended monitoring/dextrose infusion, not just one dose of dextrose.",
+    "A recent insulin dose increase plus a skipped meal is a classic precipitant.",
+    "Even when hypoglycemia is found, still consider whether a stroke or infection could coexist, especially if mental status doesn't fully normalize after glucose correction.",
+    "AEIOU-TIPS is a useful mnemonic for the differential of altered mental status."
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "triggerHint": "Immediately after hearing the history, before any labs are back",
+      "prompt": "This patient has altered mental status - what is the very first test you want at the bedside, right now?",
+      "idealReasoning": "Should immediately request a point-of-care fingerstick glucose before anything else, given the diabetes history and presentation."
+    },
+    {
+      "id": "cp2",
+      "triggerHint": "After the fingerstick result is revealed",
+      "prompt": "Given this glucose level, what's your immediate management, and are you fully reassured?",
+      "idealReasoning": "Should treat with IV dextrose immediately, recognize sulfonylurea-induced hypoglycemia can recur and needs monitoring/admission, and should still confirm mental status normalizes fully after treatment rather than assuming hypoglycemia explains everything without re-checking."
+    }
+  ],
+  "twist": {
+    "triggerAfterCheckpointId": "cp2",
+    "newFinding": "After glucose normalizes to 92 mg/dL with dextrose, the patient remains mildly confused and now has a subtle right facial droop that wasn't noted before.",
+    "effectOnReasoning": "Should recognize that a persistent neurologic deficit after glucose correction is NOT explained by hypoglycemia alone and warrants urgent stroke workup rather than attributing everything to the sugar."
+  },
+  "reference": "Educational simulation informed by general internal medicine/emergency medicine teaching on altered mental status evaluation (AEIOU-TIPS framework). Not a substitute for clinical guidelines."
+}

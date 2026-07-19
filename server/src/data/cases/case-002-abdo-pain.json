@@ -1,0 +1,76 @@
+{
+  "id": "case-002-abdo-pain",
+  "title": "Lower Abdominal Pain in a Young Woman",
+  "specialty": "Emergency Medicine / OB-GYN",
+  "difficulty": "core",
+  "chiefComplaint": "Sharp right lower abdominal pain and light vaginal spotting",
+  "patient": { "name": "Maria Gomez", "age": 27, "sex": "female" },
+  "setting": "Emergency Department",
+  "vitals": [
+    { "label": "Heart Rate", "value": "104 bpm", "abnormal": true },
+    { "label": "Blood Pressure", "value": "100/64 mmHg", "abnormal": true },
+    { "label": "Respiratory Rate", "value": "18/min", "abnormal": false },
+    { "label": "Temperature", "value": "37.0°C", "abnormal": false },
+    { "label": "SpO2", "value": "99% on room air", "abnormal": false }
+  ],
+  "historyFacts": [
+    { "topic": "onset", "detail": "Sharp right-sided lower abdominal pain started abruptly about 4 hours ago" },
+    { "topic": "menstrual history", "detail": "Last menstrual period was about 7 weeks ago, cycles are usually regular" },
+    { "topic": "bleeding", "detail": "Light vaginal spotting since this morning" },
+    { "topic": "pregnancy test", "detail": "Has not taken a home pregnancy test" },
+    { "topic": "sexual history", "detail": "Sexually active, inconsistent condom use, not on contraception" },
+    { "topic": "prior history", "detail": "History of chlamydia infection two years ago, treated" },
+    { "topic": "GI symptoms", "detail": "No nausea, vomiting, or diarrhea; appetite normal" },
+    { "topic": "similar pain before", "detail": "No prior episodes like this" }
+  ],
+  "physicalExam": [
+    { "finding": "Abdomen", "detail": "Right lower quadrant tenderness, mild guarding, no rebound" },
+    { "finding": "Pelvic exam", "detail": "Cervical motion tenderness and right adnexal tenderness" },
+    { "finding": "General", "detail": "Uncomfortable, mildly pale" }
+  ],
+  "labs": [
+    { "id": "urine-hcg", "name": "Urine hCG", "value": "Positive", "normalRange": "Negative", "abnormal": true },
+    { "id": "serum-hcg", "name": "Quantitative serum hCG", "value": "2,300 mIU/mL", "normalRange": "N/A (pregnancy-dependent)", "abnormal": true },
+    { "id": "cbc", "name": "CBC", "value": "Hemoglobin 10.8 g/dL (mildly low)", "normalRange": "12-15.5 g/dL", "abnormal": true },
+    { "id": "type-screen", "name": "Blood type & screen", "value": "O negative", "normalRange": "N/A", "abnormal": false }
+  ],
+  "imaging": [
+    { "id": "pelvic-us", "name": "Transvaginal Ultrasound", "findingSummary": "Empty uterus, right adnexal mass with free fluid in the pelvis, concerning for ectopic pregnancy" }
+  ],
+  "differential": [
+    { "diagnosis": "Ectopic Pregnancy", "likelihood": "high", "mustNotMiss": true },
+    { "diagnosis": "Ovarian Torsion", "likelihood": "medium", "mustNotMiss": true },
+    { "diagnosis": "Appendicitis", "likelihood": "low", "mustNotMiss": true },
+    { "diagnosis": "Pelvic Inflammatory Disease", "likelihood": "low" },
+    { "diagnosis": "Ruptured Ovarian Cyst", "likelihood": "low" }
+  ],
+  "groundTruthDiagnosis": "Ectopic Pregnancy",
+  "mustNotMiss": ["Ectopic Pregnancy", "Ovarian Torsion", "Appendicitis"],
+  "teachingPoints": [
+    "Any woman of reproductive age with abdominal pain needs a pregnancy test - this changes the entire differential immediately.",
+    "Free fluid + adnexal mass + empty uterus with a positive hCG is the classic ultrasound triad for ectopic pregnancy.",
+    "Rh status matters: Rh-negative patients need Rhogam if there's any bleeding in pregnancy.",
+    "Hemodynamic instability with a positive pregnancy test is a surgical emergency until proven otherwise.",
+    "Don't anchor on a prior STI history and assume PID without checking pregnancy status first."
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "triggerHint": "After history is taken, before the pregnancy test result is revealed",
+      "prompt": "What test do you want to order right now, before anything else, and why?",
+      "idealReasoning": "Should immediately prioritize a pregnancy test given reproductive-age abdominal pain, rather than jumping to imaging or treating empirically for PID/appendicitis."
+    },
+    {
+      "id": "cp2",
+      "triggerHint": "After hCG and ultrasound results are back",
+      "prompt": "Given these results, what's your diagnosis and what's your immediate next step?",
+      "idealReasoning": "Should diagnose ectopic pregnancy from the ultrasound triad and recognize the need for urgent OB-GYN consultation, IV access, and type and crossmatch, given borderline vitals."
+    }
+  ],
+  "twist": {
+    "triggerAfterCheckpointId": "cp2",
+    "newFinding": "The patient's blood pressure drops to 82/54 and she becomes lightheaded when sitting up.",
+    "effectOnReasoning": "Should recognize possible tubal rupture with hemorrhage, escalate to emergent surgical management, and activate transfusion protocols as needed, not just continue routine workup."
+  },
+  "reference": "Educational simulation informed by general emergency medicine/OB-GYN teaching on ectopic pregnancy evaluation. Not a substitute for clinical guidelines."
+}

@@ -1,0 +1,79 @@
+{
+  "id": "case-001-chest-pain",
+  "title": "Sudden Chest Pain After a Long Flight",
+  "specialty": "Emergency Medicine",
+  "difficulty": "core",
+  "chiefComplaint": "Sudden onset sharp chest pain and shortness of breath",
+  "patient": { "name": "Jordan Ellis", "age": 34, "sex": "female" },
+  "setting": "Emergency Department",
+  "vitals": [
+    { "label": "Heart Rate", "value": "118 bpm", "abnormal": true },
+    { "label": "Blood Pressure", "value": "108/70 mmHg", "abnormal": false },
+    { "label": "Respiratory Rate", "value": "24/min", "abnormal": true },
+    { "label": "Temperature", "value": "37.1°C", "abnormal": false },
+    { "label": "SpO2", "value": "93% on room air", "abnormal": true }
+  ],
+  "historyFacts": [
+    { "topic": "onset", "detail": "Pain started suddenly about 3 hours ago, sharp and stabbing, worse with deep breaths" },
+    { "topic": "travel", "detail": "Returned yesterday from a 14-hour international flight" },
+    { "topic": "leg symptoms", "detail": "Left calf has felt swollen and tender for the past two days" },
+    { "topic": "medications", "detail": "Takes combined oral contraceptive pills" },
+    { "topic": "smoking", "detail": "Smokes about half a pack of cigarettes per day" },
+    { "topic": "anxiety history", "detail": "Has a known history of panic attacks and was previously told 'it's just anxiety' at an urgent care visit last year" },
+    { "topic": "family history", "detail": "Mother had a 'blood clot' after a surgery in her 50s" },
+    { "topic": "cardiac risk", "detail": "No prior heart disease, no chest pain like this before" }
+  ],
+  "physicalExam": [
+    { "finding": "Lungs", "detail": "Clear to auscultation bilaterally, mild tachypnea" },
+    { "finding": "Heart", "detail": "Tachycardic, regular rhythm, no murmurs" },
+    { "finding": "Left leg", "detail": "Mild swelling and tenderness of the left calf" },
+    { "finding": "General", "detail": "Anxious-appearing, mildly diaphoretic" }
+  ],
+  "labs": [
+    { "id": "d-dimer", "name": "D-dimer", "value": "2100 ng/mL (elevated)", "normalRange": "<500 ng/mL", "abnormal": true },
+    { "id": "troponin", "name": "Troponin", "value": "0.02 ng/mL", "normalRange": "<0.04 ng/mL", "abnormal": false },
+    { "id": "bnp", "name": "BNP", "value": "110 pg/mL", "normalRange": "<100 pg/mL", "abnormal": false },
+    { "id": "abg", "name": "Arterial Blood Gas", "value": "Respiratory alkalosis, mild hypoxemia", "normalRange": "Normal pH/pCO2/pO2", "abnormal": true },
+    { "id": "ecg", "name": "ECG", "value": "Sinus tachycardia, no ST changes", "normalRange": "Normal sinus rhythm", "abnormal": true }
+  ],
+  "imaging": [
+    { "id": "cxr", "name": "Chest X-ray", "findingSummary": "No infiltrate, no pneumothorax, normal cardiac silhouette" },
+    { "id": "ctpa", "name": "CT Pulmonary Angiogram", "findingSummary": "Filling defect in the right lower lobe pulmonary artery, consistent with acute pulmonary embolism" }
+  ],
+  "differential": [
+    { "diagnosis": "Acute Pulmonary Embolism", "likelihood": "high", "mustNotMiss": true },
+    { "diagnosis": "Acute Coronary Syndrome", "likelihood": "low", "mustNotMiss": true },
+    { "diagnosis": "Panic Attack / Anxiety", "likelihood": "low" },
+    { "diagnosis": "Musculoskeletal Chest Pain", "likelihood": "low" },
+    { "diagnosis": "Pneumothorax", "likelihood": "low", "mustNotMiss": true }
+  ],
+  "groundTruthDiagnosis": "Acute Pulmonary Embolism",
+  "mustNotMiss": ["Acute Pulmonary Embolism", "Acute Coronary Syndrome", "Pneumothorax"],
+  "teachingPoints": [
+    "Wells' Criteria / pretest probability should guide whether to go straight to CTPA or start with D-dimer.",
+    "A history of anxiety does not rule out a real, dangerous diagnosis - beware anchoring and diagnostic overshadowing in patients with known psychiatric history.",
+    "Risk factors for VTE: recent long-haul travel, estrogen-containing contraceptives, smoking, and unilateral leg swelling should raise suspicion for PE/DVT.",
+    "A normal troponin/ECG does not exclude PE.",
+    "A right lower lobe filling defect on CTPA is diagnostic of PE."
+  ],
+  "checkpoints": [
+    {
+      "id": "cp1",
+      "triggerHint": "After the student has taken a history and reviewed initial vitals/exam, before ordering labs",
+      "prompt": "Based on the history and exam so far, what's your leading diagnosis, and what else are you worried about?",
+      "idealReasoning": "Should recognize VTE risk factors (travel, OCPs, smoking, unilateral leg swelling) and place PE high on the differential alongside ACS, rather than anchoring on the anxiety history."
+    },
+    {
+      "id": "cp2",
+      "triggerHint": "After labs (D-dimer, troponin, ECG) are back, before imaging",
+      "prompt": "Now that you have these results, how does that change your thinking, and what would you order next?",
+      "idealReasoning": "Should note elevated D-dimer with clinical risk factors warrants CTPA (or V/Q scan), and that reassuring troponin/ECG does not exclude PE."
+    }
+  ],
+  "twist": {
+    "triggerAfterCheckpointId": "cp2",
+    "newFinding": "While waiting for imaging, the patient's oxygen saturation drops to 88% and she becomes more tachycardic.",
+    "effectOnReasoning": "Should recognize clinical deterioration suggesting a larger or worsening PE, prompting urgent escalation (oxygen, consider massive/submassive PE management, involve senior/ICU) rather than waiting passively for imaging."
+  },
+  "reference": "Educational simulation informed by general emergency medicine teaching on PE risk stratification (Wells criteria) and VTE risk factors. Not a substitute for clinical guidelines."
+}
